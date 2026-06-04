@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Academic Portal - Task Planner</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Burger Navbar -->
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container-fluid">
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <span class="navbar-brand d-flex align-items-center gap-2 ms-auto font-monospace" style="letter-spacing: 1px;">
+                <img src="assets/oasis_logo.png" alt="Oasis Logo" height="25" style="filter: drop-shadow(0 0 5px #FFD700);">
+                OASIS CONSOLE
+            </span>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="offcanvas offcanvas-start text-bg-dark" id="menu">
+        <div class="offcanvas-header">
+            <h5 class="font-monospace"><i class="fas fa-terminal me-2"></i>MAIN MENU</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link" href="dashboard.html">
+                        <i class="fas fa-chart-line me-2"></i>Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="task.html">
+                        <i class="fas fa-tasks me-2"></i>Tasks & Planner
+                    </a>
+                </li>
+                <li class="nav-item border-top border-secondary border-opacity-25 mt-3 pt-3">
+                    <a class="nav-link text-danger fw-bold" href="#" onclick="logout()">
+                        <i class="fas fa-sign-out-alt me-2"></i>Logout
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mt-4 mb-5">
+        <!-- Oasis Brand Logo -->
+        <img src="assets/oasis_logo.png" alt="Oasis Logo" class="oasis-brand-logo">
+
+        <h2 class="font-monospace text-uppercase" style="letter-spacing: 1px; color: #FFF; text-shadow: 0 0 8px #FFD700;">TASK WORKSPACE</h2>
+        <p class="text-secondary small text-uppercase font-monospace mb-4">Design tasks, structure deadlines, and backup datasets</p>
+
+        <!-- Dynamic Level Indicator for tasks view -->
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <span id="levelBadge" class="badge bg-warning text-dark font-monospace px-3 py-2 shadow" style="font-size: 1rem;">Level 1</span>
+            <div id="clock" class="digital-watch px-3 py-1 font-monospace" style="font-size: 1.1rem; min-width: 150px;">MYT: --:--:--</div>
+        </div>
+
+        <!-- Task Creator Form Panel -->
+        <div class="degree-panel mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-3 border-bottom border-secondary border-opacity-25 pb-2">
+                <h4 class="font-monospace m-0" style="font-size: 1.15rem;"><i class="fas fa-plus-circle me-2"></i>Create New Task</h4>
+                <i class="fas fa-clipboard-list text-warning"></i>
+            </div>
+            
+            <div class="row g-3">
+                <!-- Task Description -->
+                <div class="col-md-12">
+                    <label class="form-label font-monospace small" style="color: #CCC;">Task Description</label>
+                    <input type="text" id="taskText" class="form-control" placeholder="Enter task title or details...">
+                </div>
+
+                <!-- Date -->
+                <div class="col-sm-6 col-md-3">
+                    <label class="form-label font-monospace small" style="color: #CCC;">Due Date</label>
+                    <input type="date" id="taskDate" class="form-control">
+                </div>
+
+                <!-- Time -->
+                <div class="col-sm-6 col-md-3">
+                    <label class="form-label font-monospace small" style="color: #CCC;">Due Time</label>
+                    <input type="time" id="taskTime" class="form-control" value="23:59">
+                </div>
+
+                <!-- Category Dropdown -->
+                <div class="col-sm-6 col-md-3">
+                    <label class="form-label font-monospace small" style="color: #CCC;">Category</label>
+                    <select id="taskCategory" class="form-select">
+                        <option value="Assignment">Assignment</option>
+                        <option value="Study">Study</option>
+                        <option value="Project">Project</option>
+                        <option value="Exam">Exam</option>
+                        <option value="Personal" selected>Personal</option>
+                    </select>
+                </div>
+
+                <!-- Priority Dropdown -->
+                <div class="col-sm-6 col-md-3">
+                    <label class="form-label font-monospace small" style="color: #CCC;">Priority</label>
+                    <select id="taskPriority" class="form-select">
+                        <option value="High">High (300 XP)</option>
+                        <option value="Medium" selected>Medium (150 XP)</option>
+                        <option value="Low">Low (50 XP)</option>
+                    </select>
+                </div>
+
+                <!-- Add Button -->
+                <div class="col-12 mt-4 text-end">
+                    <button class="btn btn-primary px-4 py-2 text-uppercase font-monospace" onclick="addTask()">
+                        Deploy Task <i class="fas fa-paper-plane ms-1"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter, Search, and Sorting Panel -->
+        <div class="degree-panel mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-3 border-bottom border-secondary border-opacity-25 pb-2">
+                <h4 class="font-monospace m-0" style="font-size: 1.15rem;"><i class="fas fa-search me-2"></i>Filter & Search Database</h4>
+                <i class="fas fa-filter text-warning"></i>
+            </div>
+            
+            <div class="row g-3">
+                <!-- Search Text -->
+                <div class="col-md-4">
+                    <label class="form-label font-monospace small" style="color: #CCC;">Search Keyword</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-dark border-secondary text-secondary"><i class="fas fa-search"></i></span>
+                        <input type="text" id="searchKeyword" class="form-control" placeholder="Search tasks..." oninput="filterTasks()">
+                    </div>
+                </div>
+
+                <!-- Filter Category -->
+                <div class="col-sm-4 col-md-2">
+                    <label class="form-label font-monospace small" style="color: #CCC;">Category</label>
+                    <select id="filterCategory" class="form-select form-select-dark" onchange="filterTasks()">
+                        <option value="All">All Categories</option>
+                        <option value="Assignment">Assignment</option>
+                        <option value="Study">Study</option>
+                        <option value="Project">Project</option>
+                        <option value="Exam">Exam</option>
+                        <option value="Personal">Personal</option>
+                    </select>
+                </div>
+
+                <!-- Filter Priority -->
+                <div class="col-sm-4 col-md-2">
+                    <label class="form-label font-monospace small" style="color: #CCC;">Priority</label>
+                    <select id="filterPriority" class="form-select form-select-dark" onchange="filterTasks()">
+                        <option value="All">All Priorities</option>
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                </div>
+
+                <!-- Filter Status -->
+                <div class="col-sm-4 col-md-2">
+                    <label class="form-label font-monospace small" style="color: #CCC;">Status</label>
+                    <select id="filterStatus" class="form-select form-select-dark" onchange="filterTasks()">
+                        <option value="All">All Statuses</option>
+                        <option value="pending">Pending</option>
+                        <option value="done">Completed</option>
+                    </select>
+                </div>
+
+                <!-- Sort Options -->
+                <div class="col-md-2 d-flex flex-column justify-content-end">
+                    <label class="form-label font-monospace small text-center text-md-start" style="color: #CCC;">Sorting</label>
+                    <button class="btn btn-outline-warning btn-sm w-100 py-2" onclick="toggleSortDate()">
+                        <span id="sort-date-icon"><i class="fas fa-sort-amount-down me-1"></i></span> Sort by Date
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Task Checklist Display Render -->
+        <div class="degree-panel mb-4">
+            <div class="d-flex justify-content-between align-items-center mb-3 border-bottom border-secondary border-opacity-25 pb-2">
+                <h4 class="font-monospace m-0" style="font-size: 1.15rem;"><i class="fas fa-list-check me-2"></i>Active Tasks Checklist</h4>
+                <span id="taskCountBadge" class="badge bg-secondary font-monospace">0 tasks</span>
+            </div>
+            
+            <ul class="list-group" id="taskList" style="max-height: 500px; overflow-y: auto;">
+                <!-- Tasks will load dynamically here -->
+            </ul>
+        </div>
+
+        <!-- Database Engineering Utilities -->
+        <div class="degree-panel">
+            <div class="d-flex justify-content-between align-items-center mb-3 border-bottom border-secondary border-opacity-25 pb-2">
+                <h4 class="font-monospace m-0" style="font-size: 1.15rem;"><i class="fas fa-database me-2"></i>Database Utilities & Backup</h4>
+                <i class="fas fa-terminal text-danger"></i>
+            </div>
+            <p class="small text-secondary mb-3" style="color: #CCC !important;">
+                Save your progress or migrate your task items database via local backups. This demonstrates data portability compliance.
+            </p>
+            <div class="row g-2 justify-content-center">
+                <!-- Export DB Button -->
+                <div class="col-6 col-sm-4">
+                    <button class="btn btn-outline-warning w-100 py-2 font-monospace btn-sm text-uppercase" onclick="exportDatabase()">
+                        <i class="fas fa-file-export me-1"></i> Export Database
+                    </button>
+                </div>
+
+                <!-- Import DB Button -->
+                <div class="col-6 col-sm-4">
+                    <button class="btn btn-outline-info w-100 py-2 font-monospace btn-sm text-uppercase" onclick="document.getElementById('importFile').click()">
+                        <i class="fas fa-file-import me-1"></i> Import Backup
+                    </button>
+                    <input type="file" id="importFile" accept=".json" class="d-none" onchange="importDatabase(event)">
+                </div>
+
+                <!-- Reset DB Button -->
+                <div class="col-12 col-sm-4">
+                    <button class="btn btn-outline-danger w-100 py-2 font-monospace btn-sm text-uppercase" onclick="clearDatabase()">
+                        <i class="fas fa-trash-alt me-1"></i> Reset Database
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sponsorship Footer -->
+    <div class="oasis-footer">
+        OASIS ACADEMIC CORE &bull; REGISTRATION FRONT HOME &bull; ENGINE v2.0
+    </div>
+
+    <audio id="bgm" src="assets/music.mp3" loop></audio>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>

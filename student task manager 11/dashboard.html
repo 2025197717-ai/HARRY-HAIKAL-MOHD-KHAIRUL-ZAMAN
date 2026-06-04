@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Academic Portal - Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Burger Navbar -->
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container-fluid">
+            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <span class="navbar-brand d-flex align-items-center gap-2 ms-auto font-monospace" style="letter-spacing: 1px;">
+                <img src="assets/oasis_logo.png" alt="Oasis Logo" height="25" style="filter: drop-shadow(0 0 5px #FFD700);">
+                OASIS CONSOLE
+            </span>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="offcanvas offcanvas-start text-bg-dark" id="menu">
+        <div class="offcanvas-header">
+            <h5 class="font-monospace"><i class="fas fa-terminal me-2"></i>MAIN MENU</h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link active" href="dashboard.html">
+                        <i class="fas fa-chart-line me-2"></i>Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="task.html">
+                        <i class="fas fa-tasks me-2"></i>Tasks & Planner
+                    </a>
+                </li>
+                <li class="nav-item border-top border-secondary border-opacity-25 mt-3 pt-3">
+                    <a class="nav-link text-danger fw-bold" href="#" onclick="logout()">
+                        <i class="fas fa-sign-out-alt me-2"></i>Logout
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mt-4 mb-5">
+        <!-- Oasis Brand Logo -->
+        <img src="assets/oasis_logo.png" alt="Oasis Logo" class="oasis-brand-logo">
+
+        <!-- Title Row -->
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+            <div>
+                <h2 class="font-monospace text-uppercase" style="letter-spacing: 1px; color: #FFF; text-shadow: 0 0 8px #FFD700;">ACADEMIC METRICS</h2>
+                <div id="clock" class="digital-watch">Loading time...</div>
+            </div>
+            
+            <!-- Gamification Level Indicator -->
+            <div class="d-flex flex-column align-items-end my-2">
+                <span id="levelBadge" class="badge bg-warning text-dark fs-5 shadow px-3 py-2 font-monospace">Level 1</span>
+                <div class="xp-container" style="width: 200px;">
+                    <div id="xp-progress-bar" class="xp-bar" style="width: 0%;"></div>
+                    <div id="xp-progress-text" class="xp-text">0 / 1000 XP</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Layout Grid -->
+        <div class="row">
+            <!-- LEFT COLUMN: STATS & ANALYTICS -->
+            <div class="col-lg-8">
+                <!-- KPI metrics panel -->
+                <div class="degree-panel mb-4">
+                    <div class="row g-3">
+                        <div class="col-6 col-sm-3">
+                            <div class="kpi-card">
+                                <div id="kpi-total-tasks" class="kpi-val">0</div>
+                                <div class="kpi-label">Total Tasks</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-sm-3">
+                            <div class="kpi-card">
+                                <div id="kpi-completed-tasks" class="kpi-val">0</div>
+                                <div class="kpi-label">Completed</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-sm-3">
+                            <div class="kpi-card">
+                                <div id="kpi-completion-rate" class="kpi-val">0%</div>
+                                <div class="kpi-label">Success Rate</div>
+                            </div>
+                        </div>
+                        <div class="col-6 col-sm-3">
+                            <div class="kpi-card">
+                                <div id="kpi-focus-hours" class="kpi-val">0</div>
+                                <div class="kpi-label">Focus Sessions</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cohesive Analytics Chart Panel -->
+                <div class="degree-panel">
+                    <div class="d-flex justify-content-between align-items-center mb-3 border-bottom border-secondary border-opacity-25 pb-2">
+                        <h4 class="font-monospace m-0" style="font-size: 1.1rem;"><i class="fas fa-chart-bar me-2"></i>Task Distribution Analytics</h4>
+                        <span class="badge bg-secondary font-monospace" style="font-size: 0.75rem;">Chart.js</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="degreeAnalyticsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: FOCUS TIMER & ACHIEVEMENTS -->
+            <div class="col-lg-4">
+                <!-- Pomodoro Focus Timer Panel -->
+                <div class="degree-panel mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3 border-bottom border-secondary border-opacity-25 pb-2">
+                        <h4 class="font-monospace m-0" style="font-size: 1.1rem;"><i class="fas fa-stopwatch me-2"></i>Focus Space</h4>
+                        <span id="timer-status-badge" class="badge bg-info text-dark font-monospace" style="font-size: 0.75rem;">WORK</span>
+                    </div>
+                    
+                    <div class="pomodoro-widget">
+                        <!-- Clock timer face -->
+                        <div id="pomodoro-timer-display" class="pomodoro-timer">25:00</div>
+                        
+                        <!-- Settings toggler -->
+                        <div class="btn-group btn-group-sm mb-3 w-100" role="group">
+                            <button id="pomo-work-btn" class="btn btn-outline-warning active" onclick="setTimerMode('work')">Work Session</button>
+                            <button id="pomo-break-btn" class="btn btn-outline-warning" onclick="setTimerMode('break')">Break</button>
+                        </div>
+
+                        <!-- Timer Controls -->
+                        <div class="d-flex justify-content-center gap-2">
+                            <button id="timer-toggle-btn" class="btn btn-success px-4" onclick="toggleTimer()">
+                                <i class="fas fa-play me-1"></i> Start
+                            </button>
+                            <button class="btn btn-secondary" onclick="resetTimer()">
+                                <i class="fas fa-undo"></i> Reset
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Achievements panel -->
+                <div class="degree-panel">
+                    <div class="d-flex justify-content-between align-items-center mb-3 border-bottom border-secondary border-opacity-25 pb-2">
+                        <h4 class="font-monospace m-0" style="font-size: 1.1rem;"><i class="fas fa-award me-2"></i>Achievements</h4>
+                        <span id="badge-count" class="badge bg-warning text-dark font-monospace" style="font-size: 0.75rem;">0 / 5</span>
+                    </div>
+                    <div class="achievements-grid">
+                        <div class="badge-item" id="badge-first-task" title="First Task Completed: Complete your very first task!">
+                            <div class="badge-icon-wrapper"><i class="fas fa-check-circle"></i></div>
+                            <div class="badge-title">Pioneer</div>
+                        </div>
+                        <div class="badge-item" id="badge-task-slayer" title="Task Slayer: Complete 5 tasks in total!">
+                            <div class="badge-icon-wrapper"><i class="fas fa-fire"></i></div>
+                            <div class="badge-title">Slayer</div>
+                        </div>
+                        <div class="badge-item" id="badge-focus-champion" title="Focus Champion: Complete your first Pomodoro Work session!">
+                            <div class="badge-icon-wrapper"><i class="fas fa-brain"></i></div>
+                            <div class="badge-title">Deep Work</div>
+                        </div>
+                        <div class="badge-item" id="badge-early-bird" title="Priority Achiever: Complete a High Priority Task!">
+                            <div class="badge-icon-wrapper"><i class="fas fa-bolt"></i></div>
+                            <div class="badge-title">Overachieve</div>
+                        </div>
+                        <div class="badge-item" id="badge-data-expert" title="Data Architect: Export your task database to JSON!">
+                            <div class="badge-icon-wrapper"><i class="fas fa-database"></i></div>
+                            <div class="badge-title">Architect</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Today's Checklist Section -->
+        <div class="degree-panel mt-4">
+            <div class="d-flex justify-content-between align-items-center mb-3 border-bottom border-secondary border-opacity-25 pb-2">
+                <h4 class="font-monospace m-0" style="font-size: 1.2rem;"><i class="fas fa-calendar-day me-2"></i>Scheduled for Today</h4>
+                <a href="task.html" class="btn btn-sm btn-outline-warning font-monospace text-uppercase" style="font-size: 0.8rem;">Open Planner <i class="fas fa-arrow-right ms-1"></i></a>
+            </div>
+            <ul class="list-group list-group-flush" id="todayTasks" style="max-height: 300px; overflow-y: auto;">
+                <li class="list-group-item text-muted bg-transparent">No tasks today</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Sponsorship Footer -->
+    <div class="oasis-footer">
+        OASIS ACADEMIC CORE &bull; REGISTRATION FRONT HOME &bull; ENGINE v2.0
+    </div>
+
+    <audio id="bgm" src="assets/music.mp3" loop></audio>
+    
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
